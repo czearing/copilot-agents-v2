@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app:*)",
+      "Bash(yarn add:*)",
+      "Bash(yarn drizzle-kit:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

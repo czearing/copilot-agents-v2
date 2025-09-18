@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# M365 Copilot Fast
+
+A super fast version of M365 Copilot built with modern web technologies for optimal performance.
+
+## Tech Stack
+
+- **Next.js 15** with Turbopack for ultra-fast development and builds
+- **TypeScript** for type safety and better developer experience
+- **React Query (TanStack Query)** for efficient data fetching and caching
+- **Drizzle ORM** with SQLite for lightweight, fast database operations
+- **FluentUI V9** for Microsoft-consistent design components
+- **CSS Modules** for scoped, maintainable styling
+- **next-themes** for seamless light/dark mode switching
+
+## Features
+
+- 🚀 **Ultra-fast performance** with Turbopack and optimized React Query caching
+- 💬 **Real-time chat interface** with Microsoft Copilot-inspired design
+- 🎨 **FluentUI V9 components** for consistent Microsoft 365 look and feel
+- 🌙 **Dark/Light mode** with smooth theme transitions
+- 📱 **Responsive design** for desktop and mobile devices
+- 🗄️ **Local SQLite database** for fast data storage and retrieval
+- 🔍 **Type-safe** database operations with Drizzle ORM
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+
+- Yarn package manager
+
+### Installation
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Generate database schema:
+```bash
+yarn db:generate
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Push schema to database:
+```bash
+yarn db:push
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+yarn dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the application.
 
-To learn more about Next.js, take a look at the following resources:
+## Available Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `yarn dev` - Start development server with Turbopack
+- `yarn build` - Build for production
+- `yarn start` - Start production server
+- `yarn lint` - Run ESLint
+- `yarn db:generate` - Generate database migrations
+- `yarn db:push` - Push schema to database
+- `yarn db:migrate` - Run database migrations
+- `yarn db:studio` - Open Drizzle Studio (database GUI)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                    # Next.js app router
+├── components/
+│   └── ui/                # Reusable UI components
+├── lib/
+│   ├── db/                # Database schema and connection
+│   └── providers/         # React providers (Query, Theme, FluentUI)
+└── styles/                # Global styles
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Performance Optimizations
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Turbopack** for 10x faster builds and HMR
+- **React Query** with optimized stale-time and caching strategies
+- **CSS Modules** for minimal CSS bundle sizes
+- **SQLite** for sub-millisecond database queries
+- **Next.js 15** with latest React optimizations
+
+## License
+
+MIT
